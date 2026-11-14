@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
-import { PROJECTS } from '../data/portfolio';
+import { PROJECTS, PROJECT_GROUPS } from '../data/portfolio';
 import { useLang } from '../i18n';
 import useStats, { formatCount } from '../hooks/useStats';
 
@@ -9,6 +9,7 @@ const TXT = {
   heading: { tr: 'İşler', en: 'Work' },
   inProgress: { tr: 'Yapımda', en: 'In progress' },
   testing: { tr: 'Test sürümü', en: 'Testing' },
+  comingSoon: { tr: 'Yakında', en: 'Coming soon' },
   lore: { tr: 'Hikâye', en: 'Story' },
   visits: { tr: 'ziyaret', en: 'visits' },
   installs: { tr: 'indirme', en: 'downloads' },
@@ -42,7 +43,14 @@ function ProjectCard({ project, stats, onOpenLore, onNavigateToYxShot }) {
 
   return (
     <article id={project.id} className="group relative scroll-mt-20">
-      <div className="aspect-[1024/500] overflow-hidden rounded-xl border border-line bg-ink-raised">
+      <div className="relative aspect-[1024/500] overflow-hidden rounded-xl border border-line bg-ink-raised">
+        {project.comingSoon && !image && (
+          <div className="absolute inset-0 flex items-center justify-center bg-[repeating-linear-gradient(135deg,transparent_0_10px,rgba(255,255,255,0.03)_10px_20px)]">
+            <span className="rounded-full border border-line-strong px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-paper-dim sm:text-xs">
+              {t(TXT.comingSoon)}
+            </span>
+          </div>
+        )}
         {image && (
           <img
             src={image}
@@ -59,13 +67,17 @@ function ProjectCard({ project, stats, onOpenLore, onNavigateToYxShot }) {
       <div className="mt-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-display text-[1.35rem] leading-none text-paper sm:text-[1.75rem]">
-            <a
-              href={project.href}
-              {...linkProps}
-              className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-paper"
-            >
-              {project.title}
-            </a>
+            {project.href ? (
+              <a
+                href={project.href}
+                {...linkProps}
+                className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-paper"
+              >
+                {t(project.title)}
+              </a>
+            ) : (
+              t(project.title)
+            )}
           </h3>
           <p className="mt-1.5 text-xs text-mute sm:text-sm">{t(project.kind)}</p>
         </div>
@@ -106,17 +118,31 @@ export default function ProjectsSection({ onOpenLore, onNavigateToYxShot }) {
         {t(TXT.heading)}
       </Reveal>
 
-      <Reveal className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
-        {PROJECTS.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            stats={stats}
-            onOpenLore={onOpenLore}
-            onNavigateToYxShot={onNavigateToYxShot}
-          />
-        ))}
-      </Reveal>
+      <div className="space-y-14 sm:space-y-20">
+        {PROJECT_GROUPS.map((group) => {
+          const items = PROJECTS.filter((p) => p.group === group.id);
+          if (!items.length) return null;
+          return (
+            <div key={group.id}>
+              <Reveal as="h3" className="mb-6 flex items-baseline gap-3 border-b border-line pb-3">
+                <span className="font-display text-xl text-paper sm:text-2xl">{t(group.label)}</span>
+                <span className="text-xs tabular-nums text-faint">{String(items.length).padStart(2, '0')}</span>
+              </Reveal>
+              <Reveal className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
+                {items.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    stats={stats}
+                    onOpenLore={onOpenLore}
+                    onNavigateToYxShot={onNavigateToYxShot}
+                  />
+                ))}
+              </Reveal>
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }

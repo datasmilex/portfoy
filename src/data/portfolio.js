@@ -12,6 +12,7 @@ export const WHATSAPP_LABEL = '0506 863 83 06';
 export const PROJECTS = [
   {
     id: 'muzikors',
+    group: 'web',
     title: 'Muzikors',
     kind: { tr: 'Kafe & restoran · Sosyal jukebox', en: 'Cafés & restaurants · Social jukebox' },
     description: {
@@ -25,6 +26,7 @@ export const PROJECTS = [
   },
   {
     id: 'yxclean',
+    group: 'mobile',
     title: 'YX Clean',
     kind: { tr: 'Android uygulaması', en: 'Android app' },
     description: {
@@ -38,7 +40,19 @@ export const PROJECTS = [
     image: '/projects/yxclean.png',
   },
   {
+    id: 'cvapp',
+    group: 'mobile',
+    title: { tr: 'CV Uygulaması', en: 'CV App' },
+    kind: { tr: 'Mobil uygulama', en: 'Mobile app' },
+    description: {
+      tr: 'Birkaç dokunuşla profesyonel özgeçmiş hazırlamanı sağlayan mobil uygulama.',
+      en: 'A mobile app for building a professional resume in a few taps.',
+    },
+    comingSoon: true,
+  },
+  {
     id: 'jumpup',
+    group: 'games',
     title: 'Jump Up',
     kind: { tr: 'Android oyunu', en: 'Android game' },
     description: {
@@ -53,6 +67,7 @@ export const PROJECTS = [
   },
   {
     id: 'drainingalake',
+    group: 'games',
     title: 'Draining a Lake',
     kind: { tr: 'Android oyunu', en: 'Android game' },
     description: {
@@ -67,6 +82,7 @@ export const PROJECTS = [
   },
   {
     id: 'thepier',
+    group: 'games',
     title: 'The Pier',
     kind: { tr: 'Roblox · Psikolojik korku', en: 'Roblox · Psychological horror' },
     description: {
@@ -82,6 +98,7 @@ export const PROJECTS = [
   },
   {
     id: 'yxshot',
+    group: 'web',
     title: 'YX Shot',
     kind: { tr: 'Web & mobil araç', en: 'Web & mobile tool' },
     description: {
@@ -95,6 +112,7 @@ export const PROJECTS = [
   },
   {
     id: 'yxgames',
+    group: 'web',
     title: 'YX Games',
     kind: { tr: 'Web oyun platformu', en: 'Web game platform' },
     description: {
@@ -106,6 +124,12 @@ export const PROJECTS = [
     external: true,
     image: '/projects/yxgames.png',
   },
+];
+
+export const PROJECT_GROUPS = [
+  { id: 'web', label: { tr: 'Web', en: 'Web' } },
+  { id: 'mobile', label: { tr: 'Mobil uygulamalar', en: 'Mobile apps' } },
+  { id: 'games', label: { tr: 'Oyunlar', en: 'Games' } },
 ];
 
 export const CAPABILITIES = [
