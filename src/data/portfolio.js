@@ -74,10 +74,10 @@ export const PROJECTS = [
       tr: 'Gölü kaşık kaşık boşalt, dibinde saklananları keşfet.',
       en: 'Drain the lake spoon by spoon and uncover what hides at the bottom.',
     },
-    href: 'https://play.google.com/apps/testing/com.drainingalake.game',
+    playStoreId: 'com.drainingalake.game',
+    href: 'https://play.google.com/store/apps/details?id=com.drainingalake.game',
     linkLabel: 'Google Play',
     external: true,
-    testing: true,
     image: '/projects/drainingalake.png',
   },
   {
@@ -100,14 +100,15 @@ export const PROJECTS = [
     id: 'yxshot',
     group: 'web',
     title: 'YX Shot',
-    kind: { tr: 'Web & mobil araç', en: 'Web & mobile tool' },
+    kind: { tr: 'Android uygulaması & web aracı', en: 'Android app & web tool' },
     description: {
       tr: 'Reels ve kısa videoları filigransız, yüksek çözünürlükte tek dokunuşla indiren araç.',
       en: 'A one-tap tool that downloads Reels and short videos in high resolution, without watermarks.',
     },
-    href: '/yxshot',
-    linkLabel: 'yunovax.com/yxshot',
-    internal: true,
+    playStoreId: 'com.yxshot.instasaver',
+    href: 'https://play.google.com/store/apps/details?id=com.yxshot.instasaver',
+    linkLabel: 'Google Play',
+    external: true,
     image: '/projects/yxshot.png',
   },
   {
@@ -127,9 +128,9 @@ export const PROJECTS = [
 ];
 
 export const PROJECT_GROUPS = [
+  { id: 'games', label: { tr: 'Oyunlar', en: 'Games' } },
   { id: 'web', label: { tr: 'Web', en: 'Web' } },
   { id: 'mobile', label: { tr: 'Mobil uygulamalar', en: 'Mobile apps' } },
-  { id: 'games', label: { tr: 'Oyunlar', en: 'Games' } },
 ];
 
 export const CAPABILITIES = [
