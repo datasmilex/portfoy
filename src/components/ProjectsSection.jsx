@@ -29,8 +29,14 @@ function statLine(project, stats, t, lang) {
 function ProjectCard({ project, stats, onOpenLore, onNavigateToYxShot }) {
   const { t, lang } = useLang();
   const playIcon = !project.image && project.playStoreId ? stats.play[project.playStoreId]?.image : null;
-  const image = project.image || (project.robloxPlaceId && stats.roblox[project.robloxPlaceId]?.image) || playIcon;
+  const image = t(project.image) || (project.robloxPlaceId && stats.roblox[project.robloxPlaceId]?.image) || playIcon;
   const stat = statLine(project, stats, t, lang);
+  const hasArt = Boolean(image || project.icon);
+  const status =
+    (project.comingSoon && TXT.comingSoon) ||
+    (project.testing && TXT.testing) ||
+    (project.inProgress && TXT.inProgress) ||
+    null;
 
   const linkProps = project.external
     ? { target: '_blank', rel: 'noopener noreferrer' }
@@ -44,12 +50,21 @@ function ProjectCard({ project, stats, onOpenLore, onNavigateToYxShot }) {
   return (
     <article id={project.id} className="group relative scroll-mt-20">
       <div className="relative aspect-[1024/500] overflow-hidden rounded-xl border border-line bg-ink-raised">
-        {project.comingSoon && !image && (
+        {status && !hasArt && (
           <div className="absolute inset-0 flex items-center justify-center bg-[repeating-linear-gradient(135deg,transparent_0_10px,rgba(255,255,255,0.03)_10px_20px)]">
             <span className="rounded-full border border-line-strong px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-paper-dim sm:text-xs">
-              {t(TXT.comingSoon)}
+              {t(status)}
             </span>
           </div>
+        )}
+        {!image && project.icon && (
+          <img
+            src={project.icon}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="mx-auto h-full w-auto object-contain p-4 opacity-85 transition-opacity duration-700 group-hover:opacity-100 sm:p-8"
+          />
         )}
         {image && (
           <img
@@ -81,18 +96,21 @@ function ProjectCard({ project, stats, onOpenLore, onNavigateToYxShot }) {
           </h3>
           <p className="mt-1.5 text-xs text-mute sm:text-sm">{t(project.kind)}</p>
         </div>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="mt-1 h-5 w-5 shrink-0 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"
-          strokeWidth={1.5}
-        />
+        {project.href && (
+          <ArrowUpRight
+            aria-hidden="true"
+            className="mt-1 h-5 w-5 shrink-0 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"
+            strokeWidth={1.5}
+          />
+        )}
       </div>
 
-      {(stat || project.inProgress || project.testing || project.hasLore) && (
+      <p className="mt-3 text-[13px] leading-relaxed text-paper-dim sm:text-sm">{t(project.description)}</p>
+
+      {(stat || (status && hasArt) || project.hasLore) && (
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-faint">
           {stat && <span className="tabular-nums text-paper-dim">{stat}</span>}
-          {project.inProgress && <span>{t(TXT.inProgress)}</span>}
-          {project.testing && <span>{t(TXT.testing)}</span>}
+          {status && hasArt && <span>{t(status)}</span>}
           {project.hasLore && (
             <button
               type="button"

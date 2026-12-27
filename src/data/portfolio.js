@@ -4,7 +4,9 @@ export const WHATSAPP_LABEL = '0506 863 83 06';
 
 /*
  * Project fields:
- *  image          – screenshot in /public/projects (optional)
+ *  image          – 1024x500 cover in /public/projects (optional); { tr, en } for one per language
+ *  icon           – square app icon, shown centred when there is no cover
+ *  testing / comingSoon / inProgress – status label; leave href out until there is a public page
  *  robloxPlaceId  – live visits / players are fetched from /api/stats
  *  playStoreId    – live install count is fetched from /api/stats
  *  stats          – manual numbers shown as-is, e.g. [{ value: '500+', label: { tr: 'oyun', en: 'games' } }]
@@ -16,8 +18,8 @@ export const PROJECTS = [
     title: 'Muzikors',
     kind: { tr: 'Kafe & restoran · Sosyal jukebox', en: 'Cafés & restaurants · Social jukebox' },
     description: {
-      tr: 'Kafe, bar ve restoranlar için interaktif müzik kutusu. Misafirler masadaki karekodu okutup uygulama indirmeden şarkı istiyor ve sıradakilere oy veriyor; mekân sahibi de panelden neyin çalacağını kontrol ediyor.',
-      en: 'An interactive jukebox for cafés, bars and restaurants. Guests scan the QR code on their table to request songs and vote on what plays next, no app needed, while the venue keeps control from its own panel.',
+      tr: 'Mekânlar için sosyal müzik kutusu: misafir karekodu okutur, şarkı ister, sıradakine oy verir.',
+      en: 'A social jukebox for venues: guests scan a QR code, request songs and vote on what plays next.',
     },
     href: 'https://muzikors.com.tr',
     linkLabel: 'muzikors.com.tr',
@@ -40,15 +42,16 @@ export const PROJECTS = [
     image: '/projects/yxclean.png',
   },
   {
-    id: 'cvapp',
+    id: 'cvox',
     group: 'mobile',
-    title: { tr: 'CV Uygulaması', en: 'CV App' },
-    kind: { tr: 'Mobil uygulama', en: 'Mobile app' },
+    title: 'CVox',
+    kind: { tr: 'Android uygulaması', en: 'Android app' },
     description: {
-      tr: 'Birkaç dokunuşla profesyonel özgeçmiş hazırlamanı sağlayan mobil uygulama.',
-      en: 'A mobile app for building a professional resume in a few taps.',
+      tr: 'Deneyimini konuşarak anlat, CVox onu işe uygun bir CV’ye dönüştürsün.',
+      en: 'Talk about your experience and CVox turns it into a job-ready CV.',
     },
     comingSoon: true,
+    icon: '/projects/cvox.png',
   },
   {
     id: 'jumpup',
@@ -79,6 +82,30 @@ export const PROJECTS = [
     linkLabel: 'Google Play',
     external: true,
     image: '/projects/drainingalake.png',
+  },
+  {
+    id: 'patikutu',
+    group: 'games',
+    title: 'Patikutu',
+    kind: { tr: 'Android · Kedi bulmacası', en: 'Android · Cat puzzle' },
+    description: {
+      tr: 'Uykucu kedileri kutuya sığdır. Aynı renkler yan yana gelirse kavga çıkar!',
+      en: 'Fit the sleepy cats into the box. Keep matching colors apart or they’ll fight!',
+    },
+    testing: true,
+    image: { tr: '/projects/patikutu-tr.webp', en: '/projects/patikutu-en.webp' },
+  },
+  {
+    id: 'lastlooter',
+    group: 'games',
+    title: 'Last Looter',
+    kind: { tr: 'Android · 2D nişancı', en: 'Android · 2D shooter' },
+    description: {
+      tr: 'İnternetsiz 2D Soğuk Savaş nişancı oyunu. Göremediğin düşman ekranda yoktur.',
+      en: 'Offline 2D Cold War shooter. If you can’t see them, they’re not on your screen.',
+    },
+    comingSoon: true,
+    image: { tr: '/projects/lastlooter-tr.webp', en: '/projects/lastlooter-en.webp' },
   },
   {
     id: 'thepier',
