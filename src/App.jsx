@@ -3,7 +3,6 @@ import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
-import AboutSection from './components/AboutSection';
 import MusicSection from './components/MusicSection';
 import LinksSection from './components/LinksSection';
 import LoreModal from './components/LoreModal';
@@ -52,7 +51,6 @@ export default function App() {
             onNavigateToYxShot={() => window.location.assign('/yxshot')}
           />
 
-          <AboutSection />
 
           <MusicSection />
 
