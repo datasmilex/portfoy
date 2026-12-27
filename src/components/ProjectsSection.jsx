@@ -138,7 +138,7 @@ export default function ProjectsSection({ onOpenLore, onNavigateToYxShot }) {
 
       <div className="space-y-14 sm:space-y-20">
         {PROJECT_GROUPS.map((group) => {
-          const items = PROJECTS.filter((p) => p.group === group.id);
+          const items = PROJECTS.filter((p) => p.group === group.id && !p.hidden);
           if (!items.length) return null;
           return (
             <div key={group.id}>

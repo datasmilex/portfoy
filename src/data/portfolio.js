@@ -6,6 +6,7 @@ export const WHATSAPP_LABEL = '0506 863 83 06';
  * Project fields:
  *  image          – 1024x500 cover in /public/projects (optional); { tr, en } for one per language
  *  icon           – square app icon, shown centred when there is no cover
+ *  hidden         – keep the data but leave the project off the site
  *  testing / comingSoon / inProgress – status label; leave href out until there is a public page
  *  robloxPlaceId  – live visits / players are fetched from /api/stats
  *  playStoreId    – live install count is fetched from /api/stats
@@ -43,6 +44,7 @@ export const PROJECTS = [
   },
   {
     id: 'cvox',
+    hidden: true,
     group: 'mobile',
     title: 'CVox',
     kind: { tr: 'Android uygulaması', en: 'Android app' },
