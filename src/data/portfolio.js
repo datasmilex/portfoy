@@ -7,6 +7,7 @@ export const WHATSAPP_LABEL = '0506 863 83 06';
  *  image          – 1024x500 cover in /public/projects (optional); { tr, en } for one per language
  *  icon           – square app icon, shown centred when there is no cover
  *  hidden         – keep the data but leave the project off the site
+ *  tester         – { groupUrl, optInUrl, storeUrl } shows the "become a tester" button
  *  testing / comingSoon / inProgress – status label; leave href out until there is a public page
  *  robloxPlaceId  – live visits / players are fetched from /api/stats
  *  playStoreId    – live install count is fetched from /api/stats
@@ -95,6 +96,11 @@ export const PROJECTS = [
       en: 'Fit the sleepy cats into the box. Keep matching colors apart or they’ll fight!',
     },
     testing: true,
+    tester: {
+      groupUrl: 'https://groups.google.com/g/yunovax-testers',
+      optInUrl: 'https://play.google.com/apps/testing/com.patikutu.game',
+      storeUrl: 'https://play.google.com/store/apps/details?id=com.patikutu.game',
+    },
     image: { tr: '/projects/patikutu-tr.webp', en: '/projects/patikutu-en.webp' },
   },
   {

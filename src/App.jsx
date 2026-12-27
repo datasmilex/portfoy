@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
 import AboutSection from './components/AboutSection';
+import MusicSection from './components/MusicSection';
 import LinksSection from './components/LinksSection';
 import LoreModal from './components/LoreModal';
 import ContactSection from './components/ContactSection';
@@ -52,6 +53,8 @@ export default function App() {
           />
 
           <AboutSection />
+
+          <MusicSection />
 
           <LinksSection />
 

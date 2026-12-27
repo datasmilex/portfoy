@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
+import TesterCall from './TesterCall';
 import { PROJECTS, PROJECT_GROUPS } from '../data/portfolio';
 import { useLang } from '../i18n';
 import useStats, { formatCount } from '../hooks/useStats';
@@ -122,6 +123,8 @@ function ProjectCard({ project, stats, onOpenLore, onNavigateToYxShot }) {
           )}
         </div>
       )}
+
+      {project.tester && <TesterCall title={t(project.title)} tester={project.tester} />}
     </article>
   );
 }
