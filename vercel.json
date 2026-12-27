@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/yxshot/:path+/",
+      "destination": "/yxshot/:path+",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/yxshot",
