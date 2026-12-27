@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
 import MusicSection from './components/MusicSection';
+import AnalyticsConsent from './components/AnalyticsConsent';
 import LinksSection from './components/LinksSection';
 import LoreModal from './components/LoreModal';
 import ContactSection from './components/ContactSection';
@@ -51,7 +52,6 @@ export default function App() {
             onNavigateToYxShot={() => window.location.assign('/yxshot')}
           />
 
-
           <MusicSection />
 
           <LinksSection />
@@ -64,6 +64,7 @@ export default function App() {
         <LoreModal isOpen={isLoreOpen} onClose={closeLore} />
 
         <Analytics />
+        <AnalyticsConsent />
 
         <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[60] opacity-[0.055]" />
       </div>

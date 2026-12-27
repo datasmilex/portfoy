@@ -42,6 +42,7 @@ export default function Navbar() {
           ))}
           <button
             type="button"
+            data-track="dil"
             onClick={() => setLang(lang === 'tr' ? 'en' : 'tr')}
             aria-label={lang === 'tr' ? 'Switch to English' : 'Türkçeye geç'}
             className="cursor-pointer rounded-full px-3 py-2 tabular-nums transition-colors hover:text-paper"

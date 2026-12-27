@@ -116,6 +116,7 @@ function ProjectCard({ project, stats, onOpenLore, onNavigateToYxShot }) {
             <button
               type="button"
               onClick={onOpenLore}
+              data-track="thepier_hikaye"
               className="relative z-10 cursor-pointer text-paper-dim underline decoration-line-strong underline-offset-4 transition-colors hover:text-paper"
             >
               {t(TXT.lore)}

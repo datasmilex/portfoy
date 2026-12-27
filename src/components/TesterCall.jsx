@@ -17,11 +17,12 @@ const TXT = {
   installHint: { tr: 'Mümkünse 14 gün silme.', en: 'Please keep it for at least 14 days.' },
 };
 
-function Step({ number, href, label, hint }) {
+function Step({ number, track, href, label, hint }) {
   return (
     <li>
       <a
         href={href}
+        data-track={track}
         target="_blank"
         rel="noopener noreferrer"
         className="group/step flex items-center gap-4 border-t border-line py-4 transition-colors hover:border-line-strong"
@@ -51,6 +52,7 @@ export default function TesterCall({ title, tester }) {
     <>
       <button
         type="button"
+        data-track="test_oyuncusu_ol"
         onClick={() => dialogRef.current?.showModal()}
         className="relative z-10 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-full bg-paper px-4 text-[13px] font-medium text-ink transition-colors hover:bg-white sm:text-sm"
       >
@@ -71,6 +73,7 @@ export default function TesterCall({ title, tester }) {
             <button
               type="button"
               onClick={close}
+              data-track="test_kapat"
               aria-label={t(TXT.close)}
               className="-mr-3 -mt-3 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-paper-dim transition-colors hover:text-paper"
             >
@@ -79,9 +82,9 @@ export default function TesterCall({ title, tester }) {
           </div>
           <p className="mt-3 text-[15px] leading-relaxed text-paper-dim">{t(TXT.lead)}</p>
           <ol className="mt-5">
-            <Step number="1" href={tester.groupUrl} label={t(TXT.join)} hint={t(TXT.joinHint)} />
-            <Step number="2" href={tester.optInUrl} label={t(TXT.optIn)} hint={t(TXT.optInHint)} />
-            <Step number="3" href={tester.storeUrl} label={t(TXT.install)} hint={t(TXT.installHint)} />
+            <Step number="1" track="test_1_grup" href={tester.groupUrl} label={t(TXT.join)} hint={t(TXT.joinHint)} />
+            <Step number="2" track="test_2_katil" href={tester.optInUrl} label={t(TXT.optIn)} hint={t(TXT.optInHint)} />
+            <Step number="3" track="test_3_yukle" href={tester.storeUrl} label={t(TXT.install)} hint={t(TXT.installHint)} />
           </ol>
         </div>
       </dialog>

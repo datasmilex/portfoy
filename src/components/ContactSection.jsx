@@ -47,6 +47,7 @@ export default function ContactSection() {
 
         <Reveal delay={0.1} className="mt-8 flex flex-wrap items-center gap-3">
           <a
+            data-track="whatsapp"
             href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t(TXT.waText))}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -58,6 +59,7 @@ export default function ContactSection() {
           <button
             type="button"
             onClick={handleCopy}
+            data-track="eposta"
             title={EMAIL}
             className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-line-strong px-5 text-[15px] text-paper-dim transition-colors hover:border-paper/60 hover:text-paper"
           >
